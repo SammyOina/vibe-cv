@@ -6,6 +6,7 @@ linters:
     - depguard
     - errorlint
     - exhaustruct
+    - exhaustruct_v5
     - funlen
     - ireturn
     - mnd
