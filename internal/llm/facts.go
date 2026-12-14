@@ -191,6 +191,7 @@ func sanitizeYearRanges(source, generated string) string {
 		if sourceYears[end] && !sourceYears[start] {
 			return end
 		}
+
 		return ""
 	})
 }
