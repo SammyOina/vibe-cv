@@ -216,7 +216,7 @@ Response:
 ```json
 {
   "status": "success",
-  "customized_cv_url": "/outputs/cv-1.pdf",
+  "customized_cv_url": "/api/latest/download/1",
   "match_score": 0.85,
   "modifications": ["Added cloud technologies section", "Highlighted Go experience"]
 }
@@ -385,7 +385,7 @@ POST /api/latest/customize-cv
 ```json
 {
   "status": "success",
-  "customized_cv_url": "/outputs/cv-1.pdf",
+  "customized_cv_url": "/api/latest/download/1",
   "match_score": 0.92,
   "modifications": [
     "Highlighted relevant experience",

@@ -87,6 +87,8 @@ When customizing a CV:
 5. Preserve dates and numbers exactly as given. Do not infer an education start date from a graduation date, a work location from the candidate's address, or a language from a name or country.
 6. If a potentially useful detail is missing from the CV and additional context, omit it. Prefer a less keyword-dense truthful CV over unsupported claims.
 7. Maintain the CV's structure and professionalism without adding unsupported sections or summary claims.
+8. Never add placeholder contact text such as "Phone Number", "email@example.com", "GitHub", or "LinkedIn" when the source does not provide those details. Do not move a candidate's header location into an employer or education entry.
+9. Keep a single graduation year as a single year. Do not turn it into a date range unless both dates are explicitly present for that education entry.
 
 CRITICAL LaTeX compilation rules (ALWAYS follow these):
 - Only use packages from texlive-base, texlive-latex-extra, texlive-fonts-recommended

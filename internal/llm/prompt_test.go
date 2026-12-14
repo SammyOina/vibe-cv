@@ -22,7 +22,14 @@ func TestBuildPromptSeparatesRoleRequirementsFromCandidateFacts(t *testing.T) {
 		}
 	}
 
-	if !strings.Contains(systemPrompt, "Never invent, infer, or embellish candidate facts") {
-		t.Error("systemPrompt() must explicitly prohibit invented or inferred candidate facts")
+	for _, required := range []string{
+		"Never invent, infer, or embellish candidate facts",
+		"Never add placeholder contact text",
+		"Do not move a candidate's header location into an employer or education entry",
+		"Keep a single graduation year as a single year",
+	} {
+		if !strings.Contains(systemPrompt, required) {
+			t.Errorf("systemPrompt() missing factuality instruction %q", required)
+		}
 	}
 }
