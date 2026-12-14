@@ -9,7 +9,7 @@ import (
 )
 
 var (
-	cvSectionPattern      = regexp.MustCompile(`(?i)\\section\*?\s*\{|(?im)^\s*(?:professional summary|professional experience|work experience|experience|education|skills|projects|certifications|qualifications)\s*$`)
+	cvSectionPattern      = regexp.MustCompile(`(?i)\\section\*?\s*\{|(?m)^\s*(?:professional summary|professional experience|work experience|experience|education|skills|projects|certifications|qualifications)\s*$`)
 	headerLocationPattern = regexp.MustCompile(`(?m)^\s*([[:upper:]][[:alpha:].'-]*(?:\s+[[:upper:]][[:alpha:].'-]*)?,\s*[[:upper:]][[:alpha:].'-]*(?:\s+[[:upper:]][[:alpha:].'-]*)?)\s*$`)
 	yearRangePattern      = regexp.MustCompile(`(?i)\b(?:(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+)?((?:19|20)\d{2})\s*[-–—]+\s*(?:(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+)?((?:19|20)\d{2})\b`)
 	yearPattern           = regexp.MustCompile(`\b((?:19|20)\d{2})\b`)
@@ -45,6 +45,7 @@ func SanitizeUnsupportedCVFacts(source, generated string) (string, bool) {
 	}
 
 	cleaned = sanitizeYearRanges(source, cleaned)
+
 	return cleaned, cleaned != generated
 }
 
@@ -53,6 +54,7 @@ func firstCVSectionIndex(text string) int {
 	if loc == nil {
 		return -1
 	}
+
 	return loc[0]
 }
 
@@ -69,11 +71,13 @@ func headerLocations(source string) []string {
 			locations = append(locations, strings.TrimSpace(match[1]))
 		}
 	}
+
 	return locations
 }
 
 func replaceFold(text, old, replacement string) string {
 	pattern := regexp.MustCompile(`(?i)` + regexp.QuoteMeta(old))
+
 	return pattern.ReplaceAllString(text, replacement)
 }
 
@@ -142,6 +146,7 @@ func stripUnsupportedHeaderContact(generated, source string) string {
 	if !changed {
 		return generated
 	}
+
 	return strings.Join(lines, "\n") + body
 }
 
@@ -152,6 +157,7 @@ func countDigits(text string) int {
 			count++
 		}
 	}
+
 	return count
 }
 
@@ -174,6 +180,7 @@ func sanitizeYearRanges(source, generated string) string {
 		if len(match) < 3 {
 			return value
 		}
+
 		start, end := match[1], match[2]
 		if allowedRanges[start+"-"+end] {
 			return value
