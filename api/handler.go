@@ -160,6 +160,12 @@ func (h *LatestHandler) CustomizeCV(w http.ResponseWriter, r *http.Request) {
 
 		return
 	}
+	if result != nil {
+		if cleaned, changed := llm.SanitizeUnsupportedCVFacts(cvText, result.ModifiedCV); changed {
+			result.ModifiedCV = cleaned
+			result.Modifications = append(result.Modifications, "Removed unsupported contact placeholders, relocated header locations, or inferred date ranges.")
+		}
+	}
 
 	// Store version with features tracking
 	resultJSON, _ := json.Marshal(result.Modifications)
@@ -236,7 +242,7 @@ func (h *LatestHandler) CustomizeCV(w http.ResponseWriter, r *http.Request) {
 	customizeResp := &types.CustomizeCVResponse{
 		Status:          "success",
 		VersionID:       versionID,
-		CustomizedCVURL: fmt.Sprintf("/outputs/cv-%d.pdf", cvRecord.ID),
+		CustomizedCVURL: cvDownloadURL(versionID),
 		MatchScore:      result.MatchScore,
 		Modifications:   result.Modifications,
 	}
@@ -253,6 +259,10 @@ func (h *LatestHandler) CustomizeCV(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewEncoder(w).Encode(customizeResp); err != nil {
 		http.Error(w, `{"error": "failed to encode response"}`, http.StatusInternalServerError)
 	}
+}
+
+func cvDownloadURL(versionID int) string {
+	return fmt.Sprintf("/api/latest/download/%d", versionID)
 }
 
 // BatchCustomize handles batch CV customization.

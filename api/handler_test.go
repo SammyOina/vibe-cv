@@ -59,3 +59,7 @@ func TestRenderTemplateHandler(t *testing.T) {
 		assert.Contains(t, resp["error"], "failed to generate PDF")
 	}
 }
+
+func TestCVDownloadURLUsesVersionDownloadEndpoint(t *testing.T) {
+	assert.Equal(t, "/api/latest/download/15", cvDownloadURL(15))
+}
